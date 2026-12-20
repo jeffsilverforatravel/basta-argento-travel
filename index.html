@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Basta &amp; Argento — Italian Journeys</title>
+<meta name="description" content="Basta &amp; Argento — Chef-Hosted Journeys Through Italy. Small-group weeks hosted by Florence-born chef Saverio Posarelli: one base, one long table, food, wine, hiking and cooking." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf7f1;
+    --surface:#ffffff;
+    --surface-2:#f1eadd;
+    --ink:#26302a;
+    --ink-soft:#57614f;
+    --line:#ddd3c0;
+    --accent:#9a3b26;
+    --accent-ink:#7e2f1e;
+    --forest:#33473a;
+    --forest-deep:#232f27;
+    --gold:#b98a2f;
+    --on-dark:#f3ecdd;
+    --on-dark-soft:#cdbfa4;
+    --shadow:0 18px 44px rgba(38,48,42,.14);
+    --radius:6px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171c18;
+      --surface:#20261f;
+      --surface-2:#262d24;
+      --ink:#ece5d3;
+      --ink-soft:#b3ab97;
+      --line:#3a4234;
+      --accent:#d98a63;
+      --accent-ink:#e5a37c;
+      --forest:#2a3a30;
+      --forest-deep:#141a15;
+      --gold:#cfa14e;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.12;margin:0}
+  p{margin:0}
+  img{display:block;max-width:100%}
+  a{color:var(--accent-ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{min-height:2.25rem}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:relative;z-index:50;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding-top:11px;padding-bottom:8px}
+  .brand{display:block;width:100%;text-decoration:none;color:var(--ink)}
+  .brand img{display:block;width:100%;height:auto;border-radius:5px;background:#f7efdd;padding:10px 14px}
+  nav.main{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
+  nav.main a{
+    color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:600;
+    padding:9px 12px;border-radius:4px;min-height:2.25rem;display:inline-flex;align-items:center;
+  }
+  nav.main a:hover{background:var(--surface-2)}
+  nav.main a.cta{background:var(--accent);color:#fff}
+  nav.main a.cta:hover{background:var(--accent-ink)}
+  @media (max-width:760px){ nav.main a:not(.cta){display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:.82fr 1.18fr;color:#fff;background:var(--forest-deep)}
+  .hero-copy-side{display:flex;align-items:stretch;padding:36px 40px 34px max(22px,calc((100vw - 1180px)/2 + 22px))}
+  .hero-copy-in{max-width:600px;width:100%;display:flex;flex-direction:column}
+  .hero-copy-in .mantra{margin-top:auto;padding-top:22px}
+  .hero-figure{position:relative;margin:0;min-height:560px}
+  .hero-figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+  .hero-figure figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:44px 22px 16px;
+    background:linear-gradient(180deg,transparent,rgba(20,26,20,.78));
+    font-size:.9rem;font-style:italic;color:#f0e9d8;
+  }
+  @media (max-width:900px){
+    .hero{display:flex;flex-direction:column}
+    .hero-copy-side{padding:30px 22px 30px}
+    .hero-figure{order:-1;min-height:0;height:min(52vh,430px)}
+  }
+
+  /* photo strip under the hero */
+  .photo-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding-top:5px}
+  .photo-strip figure{position:relative;margin:0}
+  .photo-strip img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+  .photo-strip figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:28px 12px 9px;
+    background:linear-gradient(180deg,transparent,rgba(20,26,20,.72));
+    font-size:.82rem;font-style:italic;color:#f0e9d8;
+  }
+  @media (max-width:640px){.photo-strip{grid-template-columns:1fr 1fr}}
+  .front-film{padding:16px 0 0}
+  .front-film .film-frame{box-shadow:var(--shadow)}
+  .front-film-caption{margin-top:8px;font-size:.9rem;color:var(--ink-soft);font-style:italic}
+  .hero h1{font-size:clamp(2.5rem,6.2vw,4.4rem);font-weight:500;max-width:15em;text-wrap:balance}
+  .hero h1 em{font-style:italic}
+  .hero .lede{margin-top:14px;font-size:clamp(1.02rem,2vw,1.22rem);max-width:36em;color:#f0e9d8}
+  .hero-logo{width:min(520px,100%);height:auto;margin-bottom:24px}
+  .mantra{
+    margin-top:20px;padding-top:13px;border-top:1px solid rgba(243,236,221,.4);
+    font-family:"Cormorant Garamond",Georgia,serif;font-size:1.05rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark);
+    display:flex;flex-wrap:wrap;gap:6px 18px;opacity:.9;
+  }
+  .mantra span:not(:last-child)::after{content:"·";margin-left:18px;color:var(--gold)}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:21px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:700;font-size:.98rem;text-decoration:none;border-radius:4px;
+    padding:12px 22px;min-height:3rem;border:1px solid transparent;cursor:pointer;
+  }
+  .btn-solid{background:var(--accent);color:#fff}
+  .btn-solid:hover{background:var(--accent-ink)}
+  .btn-ghost{background:rgba(20,26,20,.25);color:#fff;border-color:rgba(255,255,255,.65)}
+  .btn-ghost:hover{background:rgba(20,26,20,.45)}
+
+  /* ---------- sections ---------- */
+  section{padding:42px 0}
+  .kicker{font-size:.74rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:11px}
+  h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:13px;text-wrap:balance}
+  .section-lede{font-size:1.08rem;color:var(--ink-soft);max-width:44em}
+  .rule{width:56px;height:2px;background:var(--gold);margin:20px 0 0}
+
+  /* idea / pillars */
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:24px;border-top:1px solid var(--line)}
+  .pillar{padding:19px 22px 4px 0;border-bottom:1px solid var(--line)}
+  .pillar + .pillar{padding-left:22px;border-left:1px solid var(--line)}
+  .pillar h3{font-size:1.45rem;margin-bottom:8px}
+  .pillar h3 .no{color:var(--gold);font-style:italic;margin-right:8px}
+  .pillar p{font-size:.96rem;color:var(--ink-soft)}
+  @media (max-width:900px){.pillars{grid-template-columns:1fr 1fr}.pillar + .pillar{border-left:none;padding-left:0}}
+  @media (max-width:520px){.pillars{grid-template-columns:1fr}}
+
+  /* host / letter / film */
+  .host{background:var(--forest);color:var(--on-dark)}
+  .host .kicker{color:var(--gold)}
+  .host h2{color:#fff}
+  .host-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+  @media (max-width:900px){.host-grid{grid-template-columns:1fr;gap:22px}}
+  .film-frame{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#000}
+  .film-frame video{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}
+  .play-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--accent);border:2px solid rgba(255,255,255,.92);box-shadow:0 10px 28px rgba(0,0,0,.38);display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+  .play-badge svg{width:30px;height:30px;margin-left:5px;fill:#fff;display:block}
+  .play-badge.is-hidden{display:none}
+  .film-frame.host-portrait{max-width:360px;margin:0 auto}
+  .film-frame.host-portrait video{aspect-ratio:9/16;object-fit:contain}
+  .film-caption{margin-top:10px;font-size:.9rem;color:var(--on-dark-soft);font-style:italic}
+  .film-caption a{color:var(--on-dark)}
+  .letter p{
+    font-family:"Cormorant Garamond",Georgia,serif;font-size:1.32rem;line-height:1.42;
+    color:var(--on-dark);margin-bottom:15px;font-weight:500;
+  }
+  .letter p:first-child::first-letter{font-size:1.6em;color:var(--gold)}
+  .letter .sign{
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.25rem;color:#fff;
+  }
+  .letter .sign small{display:block;font-family:"Source Sans 3",sans-serif;font-style:normal;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark-soft);margin-top:4px}
+  .host-facts{list-style:none;margin:16px 0 0;padding:11px 0 0;border-top:1px solid rgba(243,236,221,.25)}
+  .host-facts li{padding:7px 0;display:flex;gap:12px;font-size:.98rem;color:var(--on-dark)}
+  .host-facts li b{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.08rem;font-weight:600;min-width:118px;color:#fff}
+  .host-photo{width:100%;border-radius:var(--radius);box-shadow:var(--shadow);margin-top:20px;aspect-ratio:3/2;object-fit:cover}
+  section.host{padding-top:38px;padding-bottom:36px}
+  .host-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:13px}
+  .host-pair .host-photo{margin-top:0}
+  @media (max-width:560px){.host-pair{gap:10px}}
+  .host-duo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:0}
+  .host-duo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+  @media (max-width:560px){
+    .host-duo{grid-template-columns:1fr 1fr}
+    .host-duo img:last-child{grid-column:1/-1;aspect-ratio:16/10}
+    .host-duo img.duo-laugh{aspect-ratio:4/3;object-position:50% 30%}
+  }
+  .host-trio{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+  .host-single{max-width:330px;margin:18px auto 0}
+  .host-single img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+  .host-trio img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+  @media (max-width:640px){.host-trio{grid-template-columns:1fr}.host-trio img{aspect-ratio:16/10}}
+  .operator-strip{
+    margin-top:19px;padding-top:14px;border-top:1px solid rgba(243,236,221,.25);
+    display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start;
+  }
+  @media (max-width:900px){.operator-strip{grid-template-columns:1fr;gap:14px}}
+  .operator-strip h3{font-size:1.7rem;color:#fff}
+  .operator-strip h3 em{font-style:italic;color:var(--on-dark-soft)}
+  .operator-strip p{color:var(--on-dark);font-size:1.02rem;max-width:40em}
+  .operator-strip p + p{margin-top:10px;color:var(--on-dark-soft);font-size:.96rem}
+
+  /* departure cards */
+  .depart-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+  @media (max-width:1000px){.depart-cards{grid-template-columns:1fr}}
+  .depart-card-static{cursor:default}
+  .depart-card{
+    display:block;text-decoration:none;color:var(--ink);
+    border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);
+    box-shadow:var(--shadow);
+  }
+  .depart-card img{width:100%;height:230px;object-fit:cover}
+  .depart-body{padding:15px 20px 17px}
+  .depart-body h3{font-size:1.75rem}
+  .depart-body h3 .sub{display:block;font-style:italic;font-size:.64em;color:var(--ink-soft);margin-top:3px}
+  .depart-meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
+  .depart-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:13px}
+  .depart-foot .go{font-weight:700;color:var(--accent-ink)}
+  .status-chip{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;padding:5px 11px;border-radius:99px;background:var(--forest);color:#fff;text-transform:uppercase}
+  .status-chip.open{background:var(--accent)}
+  .depart-card.featured{outline:2px solid var(--gold);outline-offset:-2px}
+  .journey-featured{border:2px solid var(--gold)}
+
+  /* journeys */
+  .journey{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;margin-top:26px;box-shadow:var(--shadow)}
+  .journey-photo{position:relative}
+  .journey-photo img{width:100%;height:340px;object-fit:cover}
+  .journey-photo .tag{
+    position:absolute;left:18px;bottom:16px;background:rgba(20,26,20,.78);color:#fff;
+    font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    padding:7px 12px;border-radius:3px;
+  }
+  .journey-body{padding:21px 26px 23px}
+  @media (max-width:560px){.journey-body{padding:19px 18px 23px}}
+  .journey-body h3{font-size:clamp(1.7rem,3.4vw,2.3rem)}
+  .journey-body h3 .sub{display:block;font-style:italic;font-size:.62em;color:var(--ink-soft);margin-top:4px}
+  .journey-intro{color:var(--ink-soft);max-width:46em;margin-top:11px}
+  .journey-intro strong{color:var(--ink)}
+  .statbar{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:16px 0 2px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .stat{padding:14px 14px 12px 0}
+  .stat + .stat{padding-left:14px;border-left:1px solid var(--line)}
+  .stat .k{display:block;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}
+  .stat .v{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.22rem;font-weight:600;line-height:1.15}
+  @media (max-width:900px){.statbar{grid-template-columns:repeat(3,1fr)}.stat:nth-child(4){border-left:none;padding-left:0}}
+  @media (max-width:520px){.statbar{grid-template-columns:repeat(2,1fr)}.stat + .stat{border-left:none;padding-left:0}}
+  .journey-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;margin-top:18px}
+  @media (max-width:900px){.journey-cols{grid-template-columns:1fr}}
+  .days{list-style:none;margin:0;padding:0}
+  .days li{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;gap:16px}
+  .days li:last-child{border-bottom:none}
+  .days .d{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.05rem;color:var(--accent-ink);min-width:118px}
+  .days .t b{display:block;font-weight:700}
+  .days .t span{color:var(--ink-soft);font-size:.96rem}
+  .side-box{background:var(--surface-2);border-radius:var(--radius);padding:18px}
+  .side-box h4{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;font-weight:600;margin:0 0 10px}
+  .side-box ul{margin:0;padding-left:18px;font-size:.95rem;color:var(--ink-soft)}
+  .side-box li{margin-bottom:6px}
+  .side-box li strong{color:var(--ink)}
+  .plan-note{margin-top:18px;font-size:.94rem;font-style:italic;color:var(--ink-soft);max-width:46em}
+  .beats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+  @media (max-width:800px){.beats{grid-template-columns:1fr}}
+  .beat{border-top:2px solid var(--gold);padding-top:14px}
+  .beat h4{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.45rem;font-weight:600;margin:0 0 6px}
+  .beat h4 .en{display:block;font-family:"Source Sans 3",sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}
+  .beat p{font-size:.96rem;color:var(--ink-soft)}
+  .trip-films{display:flex;gap:18px;align-items:stretch;margin-top:16px}
+  .trip-film{flex:1 1 auto;min-width:0;max-width:720px}
+  .trip-clip{flex:0 0 240px;display:flex;flex-direction:column}
+  .trip-photo{flex:1 1 auto;min-width:0;margin:0;display:flex;flex-direction:column}
+  .trip-photo img{flex:1 1 auto;min-height:0;width:100%;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+  .film-frame.portrait video{aspect-ratio:9/16}
+  @media (max-width:640px){
+    .trip-films{flex-direction:column}
+    .trip-clip{flex:none;width:min(210px,62vw)}
+    .trip-photo img{flex:none;aspect-ratio:4/3}
+  }
+  .trip-caption{margin-top:8px;font-size:.9rem;color:var(--ink-soft);font-style:italic}
+  .trip-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  @media (max-width:1000px){.trip-gallery{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.trip-gallery{grid-template-columns:1fr}}
+  .trip-gallery figure{margin:0}
+  .trip-gallery figure.wide{grid-column:span 2}
+  @media (max-width:520px){.trip-gallery figure.wide{grid-column:span 1}}
+  .trip-gallery img{width:100%;height:230px;object-fit:cover;border-radius:var(--radius)}
+  .trip-gallery figcaption{margin-top:6px;font-size:.88rem;color:var(--ink-soft);font-style:italic}
+  .journey-film{margin-top:16px;box-shadow:var(--shadow)}
+  .dolo-wide{margin:16px 0 0}
+  .dolo-wide img{width:100%;height:320px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+  .dolo-wide figcaption{margin-top:8px;font-size:.9rem;color:var(--ink-soft);font-style:italic}
+  @media (max-width:560px){.dolo-wide img{height:230px}}
+  .apply-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .apply-note{font-size:.92rem;color:var(--ink-soft)}
+
+  /* folded detail blocks (day-by-day itinerary, booking details) */
+  details.fold > summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;font-weight:600;line-height:1.2;color:var(--ink);
+    min-height:48px;padding:10px 2px;
+  }
+  details.fold > summary::-webkit-details-marker{display:none}
+  details.fold > summary::after{
+    content:"";flex:none;width:11px;height:11px;margin-right:4px;
+    border-right:2px solid var(--accent-ink);border-bottom:2px solid var(--accent-ink);
+    transform:rotate(45deg) translateY(-2px);transition:transform .18s ease;
+  }
+  details.fold[open ] > summary::after{transform:rotate(-135deg) translateY(-2px)}
+  details.fold-days{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  details.fold-days > summary{padding-top:12px;padding-bottom:12px}
+  details.fold-days .days{padding-bottom:6px}
+  .side-box details.fold > summary{font-size:1.3rem;padding-top:2px;padding-bottom:8px}
+
+  /* clarity */
+  .clarity{background:var(--surface-2)}
+  .clarity-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:19px}
+  @media (max-width:700px){.clarity-grid{grid-template-columns:1fr}}
+  .clarity-box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+  .clarity-box h3{font-size:1.45rem;margin-bottom:12px}
+  .clarity-box ul{list-style:none;margin:0;padding:0}
+  .clarity-box li{padding:7px 0 7px 26px;position:relative;color:var(--ink-soft);font-size:.98rem;border-bottom:1px dashed var(--line)}
+  .clarity-box li:last-child{border-bottom:none}
+  .clarity-box li::before{position:absolute;left:2px;top:7px;font-weight:700}
+  .clarity-box.yes li::before{content:"✓";color:var(--forest)}
+  .clarity-box.no li::before{content:"—";color:var(--accent-ink)}
+
+  /* private */
+  .private{background:var(--forest-deep);color:var(--on-dark)}
+  .private .kicker{color:var(--gold)}
+  .private h2{color:#fff}
+  .private-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+  @media (max-width:800px){.private-grid{grid-template-columns:1fr}}
+  .private-card{border:1px solid rgba(243,236,221,.28);border-radius:8px;padding:21px;background:rgba(255,255,255,.04)}
+  .private-card h3{font-size:1.55rem;color:#fff;margin-bottom:8px}
+  .private-card p{color:var(--on-dark-soft)}
+  .private-points{list-style:none;margin:18px 0 0;padding:13px 0 0;border-top:1px solid rgba(243,236,221,.25);display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media (max-width:900px){.private-points{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.private-points{grid-template-columns:1fr}}
+  .private-points li b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.15rem;color:#fff;margin-bottom:4px}
+  .private-points li span{font-size:.93rem;color:var(--on-dark-soft)}
+  .private .btn-ghost{margin-top:18px}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+  @media (max-width:800px){.steps{grid-template-columns:1fr}}
+  .step{border-top:2px solid var(--gold);padding-top:16px}
+  .step .n{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.1rem;color:var(--accent-ink)}
+  .step h3{font-size:1.4rem;margin:4px 0 8px}
+  .step p{color:var(--ink-soft);font-size:.97rem}
+  /* forms */
+  .forms{background:var(--surface-2);padding-top:30px;padding-bottom:30px}
+  .forms-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+  @media (max-width:900px){.forms-grid{grid-template-columns:1fr;gap:22px}}
+  .form-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;box-shadow:var(--shadow)}
+  .form-card h3{font-size:1.55rem;margin-bottom:6px}
+  .form-card .sub{color:var(--ink-soft);font-size:.96rem;margin-bottom:18px}
+  label.fl{display:block;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:12px 0 5px}
+  label.fl:first-of-type{margin-top:0}
+  input[type="text"],input[type="email"],select,textarea{
+    width:100%;font:inherit;font-size:1rem;color:var(--ink);
+    background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:11px 12px;
+  }
+  textarea{resize:vertical;min-height:84px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .radio-row{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+  .radio-row label{display:flex;gap:10px;align-items:flex-start;font-size:.98rem;padding:10px 12px;border:1px solid var(--line);border-radius:4px;cursor:pointer;background:var(--bg)}
+  .radio-row input[type="radio"]{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+  .form-card .btn{width:100%;margin-top:22px}
+  .fineprint{font-size:.86rem;color:var(--ink-soft);margin-top:12px}
+  .field-error{color:var(--accent-ink);font-size:.92rem;font-weight:600;margin-top:6px}
+  input[aria-invalid="true"]{border-color:var(--accent)}
+  .sent{
+    display:none;border:1px solid var(--forest);background:color-mix(in srgb, var(--forest) 10%, var(--surface));
+    border-radius:6px;padding:16px 18px;margin-top:18px;font-size:.97rem;
+  }
+  .sent.show{display:block}
+  .sent b{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.15rem;display:block;margin-bottom:4px}
+  .sent a{font-weight:700}
+
+  footer{background:var(--forest-deep);color:var(--on-dark-soft);padding:32px 0 22px}
+  footer .foot-grid{display:grid;grid-template-columns:1.1fr .75fr .75fr;gap:26px}
+  @media (max-width:700px){footer .foot-grid{grid-template-columns:1fr}}
+  footer .fbrand{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;color:#fff}
+  footer a{color:var(--on-dark);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{margin-bottom:6px}
+  footer .fine{margin-top:18px;padding-top:11px;border-top:1px solid rgba(243,236,221,.2);font-size:.86rem}
+  .totop{display:inline-block;margin-top:8px;padding:10px 4px;min-height:2.25rem}
+
+  /* mobile type scale: keep display headings from running desktop-large on phones */
+  @media (max-width:640px){
+    .hero h1{font-size:2.15rem}
+    h2{font-size:1.72rem}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="Basta &amp; Argento — Chef-Hosted Journeys Through Italy">
+      <img src="assets/logo-wordmark.webp" alt="Basta &amp; Argento" width="1285" height="136" />
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#journeys">Journeys</a>
+      <a href="#private">Private Trips</a>
+      <a href="#request" class="cta">Request Information</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="hero-copy-side">
+      <div class="hero-copy-in">
+        <img class="hero-logo" src="assets/logo-lockup.webp" alt="Basta &amp; Argento Travel" width="1600" height="588" />
+        <h1>Italy, one valley at a time — <em>from a chef's table.</em></h1>
+        <p class="lede">Small-group weeks hosted by Florence-born chef Saverio Posarelli. One base, one long table — market in the morning, trail before lunch, dinner organized by your host.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#request">Apply — Chianti Classico, April 2027</a>
+          <a class="btn btn-ghost" href="#journeys">See the 2027 journeys</a>
+        </div>
+        <div class="mantra" aria-label="Food, wine, hike, cooking, sightseeing">
+          <span>Food</span><span>Wine</span><span>Hike</span><span>Cooking</span><span>Sightseeing</span>
+        </div>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="assets/chianti-hills-landscape.jpg" alt="The Chianti hills: olive groves and vineyard rows, cypresses and a farmhouse in the middle distance" />
+      <figcaption>The Chianti hills above the estate — olive groves, vineyard rows and cypresses.</figcaption>
+    </figure>
+  </div>
+
+  <!-- ============ SAVERIO FILM ============ -->
+  <div class="front-film">
+    <div class="wrap">
+      <div class="film-frame host-portrait">
+        <video controls preload="none" poster="assets/saverio-arms-wide-hills.jpg" playsinline aria-label="Saverio speaking to camera">
+          <source src="assets/saverio-olive-tree.mp4" type="video/mp4" />
+          Your browser can't play this video — <a href="assets/saverio-olive-tree.mp4">download it here</a>.
+        </video>
+        <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+      </div>
+      <p class="front-film-caption" style="text-align:center">Watch: Saverio, in his own words.</p>
+    </div>
+  </div>
+
+  <!-- ============ PHOTO STRIP ============ -->
+  <div class="photo-strip" aria-label="Photographs from the journeys">
+    <figure>
+      <img src="assets/chianti-aerial.jpg" alt="The estate from the air: stone houses and terracotta roofs folded into green wooded hills, gardens, the canopy terrace and the pool below" loading="lazy" />
+      <figcaption>Chianti Classico</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/pasta-class.jpg" alt="Floured hands gathering fresh-cut tagliatelle into nests on a wooden board" loading="lazy" />
+      <figcaption>Pasta, made by hand</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/truffle-hunt.jpg" alt="The truffle hunter and his dog working the woods, the hunter holding his digging spade" loading="lazy" />
+      <figcaption>Out with the truffle hunter</figcaption>
+    </figure>
+  </div>
+
+  <!-- ============ THE IDEA ============ -->
+  <section aria-labelledby="idea-h">
+    <div class="wrap">
+      <p class="kicker">The idea</p>
+      <h2 id="idea-h">A week that stays in one place, and goes deep.</h2>
+      <p class="section-lede">One base, one region, a group small enough for one table. You unpack once, and the place becomes familiar.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <h3><span class="no">I.</span>One base</h3>
+          <p>A private villa or a small, well-chosen hotel. No packing, no coach days.</p>
+        </div>
+        <div class="pillar">
+          <h3><span class="no">II.</span>A chef hosts</h3>
+          <p>Saverio plans and hosts the week, and cooks some nights. Other nights, trusted farmhouse kitchens, cellars and rifugi cook — every table organized by him.</p>
+        </div>
+        <div class="pillar">
+          <h3><span class="no">III.</span>Small, on purpose</h3>
+          <p>Sized for one table — small enough for producers who open their doors to people, not crowds.</p>
+        </div>
+        <div class="pillar">
+          <h3><span class="no">IV.</span>The right people</h3>
+          <p>Every guest at the table wants to be there.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEYS ============ -->
+  <section id="journeys" aria-labelledby="journeys-h">
+    <div class="wrap">
+      <p class="kicker">The journeys · 2027</p>
+      <h2 id="journeys-h">Three journeys. All small.</h2>
+      <p class="section-lede">The inaugural season is short: Chianti Classico in April and fall, and one alpine week in the Dolomites. Join the list below for fall dates as they are announced.</p>
+
+      <div class="depart-cards">
+        <div class="depart-card featured">
+          <img src="assets/estate-pool.jpg" alt="The pool at the Chianti villa: the full length of blue water, yellow loungers and a hot tub beside it, a wooden pergola with day beds, green hills behind" loading="lazy" />
+          <div class="depart-body">
+            <h3>Chianti Classico with Saverio <span class="sub">A villa week in Chianti Classico</span></h3>
+            <div class="depart-meta"><span>Apr 10–17, 2027</span><span>14 guests</span><span>$6,250 per person</span></div>
+            <div class="depart-foot"><a class="status-chip open" href="#request" style="text-decoration:none">Booking by application</a><a class="go" href="#chianti" style="text-decoration:none">See the week ↓</a></div>
+          </div>
+        </div>
+        <div class="depart-card depart-card-static">
+          <img src="assets/chianti-villa.jpg" alt="The villa in Chianti Classico in autumn, stone walls and vines" loading="lazy" />
+          <div class="depart-body">
+            <h3>Chianti Classico with Saverio <span class="sub">A villa week in Chianti Classico</span></h3>
+            <div class="depart-meta"><span>Fall '27: week to be confirmed. Stay tuned.</span></div>
+            <div class="depart-foot"><a class="go" href="#request">Join the list →</a></div>
+          </div>
+        </div>
+        <div class="depart-card depart-card-static">
+          <img src="assets/hero-dolomites.jpg" alt="Dolomite peaks rising above a forest of golden larches in autumn" loading="lazy" />
+          <div class="depart-body">
+            <h3>The Dolomites</h3>
+            <p style="margin-top:10px;color:var(--ink-soft);font-size:.98rem">A fall week in the Dolomites with Saverio, closing with a night in Venice. Nothing to book yet.</p>
+            <p style="margin-top:10px;color:var(--ink-soft);font-size:.98rem">A fall week in Corvara, under the Sella massif. The lifts do the climbing, so the days are walks, not hikes — high meadows, a mountain hut for lunch, home for dinner. Anyone who wants a bigger day can take one; nobody has to. We finish with a night in Venice.</p>
+            <div class="depart-foot"><a class="go" href="#request">Join the list →</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chianti -->
+      <article class="journey journey-featured" id="chianti" aria-labelledby="chi-h">
+        <div class="journey-photo">
+          <img src="assets/estate-aerial.jpg" alt="The week's base from above: the whole estate in the green hills, stone houses and terracotta roofs, gardens, the draped canopy terrace and the pool below" loading="lazy" />
+          <span class="tag">Chianti Classico · Tuscany</span>
+        </div>
+        <div class="journey-body">
+          <p class="kicker" style="margin-bottom:8px">Now booking · April 2027</p>
+          <h3 id="chi-h">A Villa Week in Chianti Classico <span class="sub">Seven nights at a working wine estate between Gaiole and Castellina in Chianti</span></h3>
+          <div class="statbar" role="list" aria-label="Trip facts">
+            <div class="stat" role="listitem"><span class="k">Duration</span><span class="v">8 days · 7 nights</span></div>
+            <div class="stat" role="listitem"><span class="k">When</span><span class="v">Apr 10–17, 2027</span></div>
+            <div class="stat" role="listitem"><span class="k">Base</span><span class="v">One villa, taken whole</span></div>
+            <div class="stat" role="listitem"><span class="k">Group</span><span class="v">Max 14 guests</span></div>
+            <div class="stat" role="listitem"><span class="k">Walking</span><span class="v">Vineyard paths, gentle</span></div>
+            <div class="stat" role="listitem"><span class="k">Booking</span><span class="v">By application</span></div>
+          </div>
+          <p class="journey-intro">Our base is a working wine estate in Chianti Classico, between Gaiole and Castellina in Chianti — stone houses in woods above the vineyards, gardens, pool, estate kitchen and Sangiovese vines. Saturday to Saturday. <strong>The price is $6,250 per person, double occupancy.</strong></p>
+          <p class="journey-intro">Florence comes twice in the week: on Wednesday for the market and Max's kitchen, and on Friday for anyone who wants a day in the city.</p>
+
+          <div class="beats" aria-label="A day with Saverio">
+            <div class="beat">
+              <h4><span class="en">The morning</span>Colazione</h4>
+              <p>Slow breakfast at the estate. Coffee first — nobody rushes you.</p>
+            </div>
+            <div class="beat">
+              <h4><span class="en">The outing</span>L'escursione</h4>
+              <p>One outing a day — a market, cellar, truffle wood or hill town. Free afternoons are built in.</p>
+            </div>
+            <div class="beat">
+              <h4><span class="en">The evening</span>A tavola</h4>
+              <p>Back at the long table. Cooking with Saverio in the afternoon, dinner under the pergola at night.</p>
+            </div>
+          </div>
+
+          <div class="journey-cols">
+            <div>
+              <details class="fold fold-days" id="days-fold">
+                <summary>See the week, day by day</summary>
+              <ul class="days">
+                <li><span class="d">Saturday</span><span class="t"><b>Arrival — Florence pickups, and pizza night</b><span>Florence Airport transfers included. Settle in, walk the grounds, pizza at the villa.</span></span></li>
+                <li><span class="d">Sunday</span><span class="t"><b>Truffle hunting, then a picnic at Tenuta di Arceno</b><span>Out with the truffle hunter and his dog in the morning, then a picnic on the Arceno estate.</span></span></li>
+                <li><span class="d">Monday</span><span class="t"><b>Siena, and a merenda at Il Cellario</b><span>Cathedral and medieval streets, then San Donato in Poggio for a merenda — bread, cheese, salumi and wine.</span></span></li>
+                <li><span class="d">Tuesday</span><span class="t"><b>Radda, Greve and Castello di Verrazzano</b><span>Radda and Greve, then Castello di Verrazzano — gardens, cellars, tasting and lunch. Badia a Passignano in the afternoon, dinner at the villa.</span></span></li>
+                <li><span class="d">Wednesday</span><span class="t"><b>Florence: market first, then Saverio's table</b><span>Max's “Live Like a Local” class starts at Sant'Ambrogio Market: shop, cook, eat it for lunch, gelato at Vivoli. Saverio cooks a Florentine dinner at the villa in the evening.</span></span></li>
+                <li><span class="d">Thursday</span><span class="t"><b>A cheese farm, and Pienza</b><span>Pecorino where the sheep graze, then Pienza, the cheese's namesake. BBQ at the villa in the evening.</span></span></li>
+                <li><span class="d">Friday</span><span class="t"><b>A slow day, Florence if you want it, and farewell</b><span>Slow day at the villa — pool, wellness, nothing — or the transfer into Florence for the day. Cooking experience with Saverio, then farewell dinner.</span></span></li>
+                <li><span class="d">Saturday</span><span class="t"><b>Departure</b><span>Breakfast, goodbyes, and transfers back to Florence Airport.</span></span></li>
+              </ul>
+              </details>
+            </div>
+            <div>
+              <div class="side-box">
+                <h4>Your base</h4>
+                <ul>
+                  <li><strong>A working wine estate</strong> between Gaiole and Castellina in Chianti — all seven nights</li>
+                  <li>Seven rooms, all en suite — fourteen guests, and no other groups</li>
+                  <li>Final programme and menus come with the itinerary — ask below</li>
+                </ul>
+              </div>
+              <div class="side-box" style="margin-top:15px">
+                <h4>The practical part</h4>
+                <ul>
+                  <li><strong>Price</strong> — $6,250 per person, double occupancy. The price shown is the price you pay.</li>
+                  <li><strong>Sharing</strong> — two guests sharing a room; no single occupancy — seven rooms, one table</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="side-box" style="margin-top:18px">
+            <details class="fold" id="booking-fold">
+              <summary>How booking works — the details</summary>
+            <p style="font-size:.95rem;color:var(--ink-soft);margin-bottom:10px">Places on the April week are confirmed by application, in the order applications arrive. Fourteen guests, no more.</p>
+            <p style="font-size:.95rem;color:var(--ink-soft);margin-bottom:10px">A deposit of $2,000 per couple ($1,000 per person), taken on approval, holds your places. The deposit is non-refundable once paid. One exception: if the week does not confirm at the January 18, 2027 go/no-go decision, all money paid is refunded in full, deposit included.</p>
+            <p style="font-size:.95rem;color:var(--ink-soft);margin-bottom:10px">We hold places within two days of application. The week itself is confirmed on January 18, 2027, and we tell you the same day. Please wait for the January 18 confirmation before booking flights - you will still be nearly three months out, and we can help with flights the moment you are confirmed.</p>
+            <p style="font-size:.95rem;color:var(--ink-soft);margin-bottom:10px">The balance of $10,500 per couple ($5,250 per person) is taken on January 20, 2027, only if the week confirms. We will remind you by email three days before and send a receipt when it is taken. Total for the week: $12,500 per couple ($6,250 per person).</p>
+            <p style="font-size:.95rem;color:var(--ink-soft);margin-bottom:10px">If you cancel, the deposit is not returned. Of the balance, 50% is refunded for cancellations from January 15 to March 4, 2027, and nothing is refunded from March 5, 2027. If you cancel before the balance is charged, you lose the deposit only. If a cancelled place is refilled from the waitlist, the balance paid for that place is refunded; the deposit is retained.</p>
+            <p style="font-size:.95rem;color:var(--ink-soft)">We recommend you purchase travel insurance for this trip (ask us about it).</p>
+            </details>
+          </div>
+          <div class="trip-gallery">
+            <figure>
+              <img src="assets/estate-pool-dusk.jpg" alt="The villa pool in the evening: loungers on the terrace, day beds at the near end, and the wooden pergola lit with string lights, orange sofas beneath it" loading="lazy" />
+              <figcaption>The pool at dusk — the pergola lit, loungers out</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/chianti-lane.jpg" alt="A stone lane at the estate: an ivy-covered wall on one side, a stone wall on the other, cypresses and stone houses ahead" loading="lazy" />
+              <figcaption>The lane up through the estate — stone, ivy and cypresses</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/estate-truffles.jpg" alt="Black truffles held in an open hand over a wooden kitchen table" loading="lazy" style="object-position:50% 38%" />
+              <figcaption>Sunday's truffles — black, and fresh from the hunt</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/saverio-devin-vineyard.jpg" alt="Saverio Posarelli and his wife Devon standing in a vineyard, Saverio holding a glass of red wine, Devon holding a cloth-lined basket of breads and cured meats" loading="lazy" style="object-position:50% 22%" />
+              <figcaption>In the vines: Saverio and Devon, a glass of red and the basket between them</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/estate-canopy-dinner.jpg" alt="The long table set for dinner under the draped canopy terrace at the villa, string lights above, olive trees beyond the hedge" loading="lazy" />
+              <figcaption>Dinner at the villa — the long table under the canopy</figcaption>
+            </figure>
+          </div>
+          <div class="apply-row">
+            <a class="btn btn-solid" href="#request">Apply for the April week</a>
+            <span class="apply-note">April 10–17, 2027 · $6,250 per person · 14 guests, by application.</span>
+          </div>
+        </div>
+      </article>
+
+
+    </div>
+  </section>
+
+  <!-- ============ CLARITY: WHAT'S COVERED ============ -->
+  <section class="clarity" aria-labelledby="clarity-h">
+    <div class="wrap">
+      <p class="kicker">The clarity part</p>
+      <h2 id="clarity-h">You book your flight. We handle everything else.</h2>
+      <p class="section-lede">Get yourself to Italy. From the moment you land, we run the week — base, table, trails, producers.</p>
+      <div class="clarity-grid">
+        <div class="clarity-box yes">
+          <h3>Included</h3>
+          <ul>
+            <li>Your base for the whole week — one villa or one small hotel, unpacked once</li>
+            <li>Every cooking class and experience in the programme</li>
+            <li>The hikes, walked with the group</li>
+            <li>Saverio hosting all week: cooking some nights himself, organizing every table</li>
+            <li>Transfers named in your itinerary — Florence Airport pickups and returns on the Chianti weeks</li>
+          </ul>
+        </div>
+        <div class="clarity-box no">
+          <h3>Not included</h3>
+          <ul>
+            <li>International airfare — not included; Argento Travel Group can assist with flights and with pre- and post-trip arrangements</li>
+            <li>Travel insurance: health and cancellation cover. Please arrange your own — if you want cancel-for-any-reason cover, it usually has to be arranged within two weeks of your deposit</li>
+            <li>Anything outside the programme you add for yourself</li>
+          </ul>
+          <p style="margin-top:14px;font-size:.94rem;color:var(--ink-soft)">Full list comes with each itinerary — ask below.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRIVATE TRIPS ============ -->
+  <section class="private" id="private" aria-labelledby="private-h">
+    <div class="wrap">
+      <p class="kicker">Private departures</p>
+      <h2 id="private-h">The same week, run privately for your group.</h2>
+      <p style="color:var(--on-dark);max-width:44em">Any journey can run privately — same chef host, same food, base chosen with you. Your dates, your menus, your pace.</p>
+      <div class="private-grid">
+        <div class="private-card">
+          <h3>Friends, travelling together</h3>
+          <p>A table of friends who have talked about Italy for years. We give you the chef, the base and the week — menus around what your group loves, hikes at your pace.</p>
+        </div>
+        <div class="private-card">
+          <h3>Three generations, one table</h3>
+          <p>Grandparents, parents and adult children at one table: a house, a chef, days that bend. Cooking everyone can join, walks with an easy option, evenings with nothing to drive, book or decide.</p>
+        </div>
+      </div>
+      <ul class="private-points">
+        <li><b>Your dates</b><span>In the same regions and seasons, on your dates.</span></li>
+        <li><b>Your menus</b><span>Planned around your group's tastes, appetites and celebrations.</span></li>
+        <li><b>Your pace</b><span>More trail or more table — the week flexes daily, rest days included.</span></li>
+        <li><b>Your base</b><span>Chosen with you; a different villa is possible.</span></li>
+      </ul>
+      <a class="btn btn-ghost" href="#request">Ask about a private trip</a>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS + FAQ ============ -->
+  <section aria-labelledby="how-h">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2 id="how-h">It begins with an application — the week is never sold off the page.</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="n">Step one</span>
+          <h3>Ask for the details</h3>
+          <p>Use the form below — it covers the email list too. Tell us which journeys interest you and we send their itineraries and dates. Nothing else uninvited.</p>
+        </div>
+        <div class="step">
+          <span class="n">Step two</span>
+          <h3>Apply for a place</h3>
+          <p>A short application: names, contact details, the food and health notes the chef needs. Places are held within two days, in application order. No place exists until the application is accepted and confirmed in writing.</p>
+        </div>
+        <div class="step">
+          <span class="n">Step three</span>
+          <h3>Receive your confirmation</h3>
+          <p>A one-page confirmation — booking reference and what you've paid. Together with your accepted application, it is your booking.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ FORMS ============ -->
+  <section class="forms" id="request" aria-labelledby="forms-h">
+    <div class="wrap">
+      <p class="kicker">Stay in touch</p>
+      <h2 id="forms-h">Request information.</h2>
+      <div class="forms-grid">
+        <div>
+          <p class="section-lede">Choose the journeys that interest you, and we send their itineraries and dates — and put you on the email list.</p>
+        </div>
+
+        <div class="form-card">
+          <h3>Request information &amp; join the list</h3>
+          <p class="sub">Your name, your email, and what interests you — that's all we ask for.</p>
+          <form id="info-form" novalidate>
+            <label class="fl" for="info-name">Your name</label>
+            <input type="text" id="info-name" name="name" autocomplete="name" required aria-describedby="info-name-error" />
+            <p class="field-error" id="info-name-error" role="alert" hidden>Please add your name.</p>
+            <label class="fl" for="info-email">Email</label>
+            <input type="email" id="info-email" name="email" autocomplete="email" required aria-describedby="info-email-error" />
+            <p class="field-error" id="info-email-error" role="alert" hidden>Please check your email address.</p>
+            <label class="fl">I'm interested in</label>
+            <div class="radio-row" role="radiogroup" aria-label="What are you interested in?">
+              <label><input type="radio" name="interest" value="All journeys — keep me posted on everything" checked /> <span><strong>All journeys</strong> — keep me posted on everything</span></label>
+              <label><input type="radio" name="interest" value="Chianti Classico, April 10–17, 2027 — my strongest interest" /> <span><strong>Chianti Classico, April 10–17, 2027</strong> — my strongest interest</span></label>
+              <label><input type="radio" name="interest" value="Chianti Classico, fall 2027" /> <span><strong>Chianti Classico, fall 2027</strong></span></label>
+              <label><input type="radio" name="interest" value="The Dolomites, fall 2027" /> <span><strong>The Dolomites, fall 2027</strong></span></label>
+              <label><input type="radio" name="interest" value="A private trip — our own group, our own dates" /> <span><strong>A private trip</strong> — our own group, our own dates</span></label>
+              <label><input type="radio" name="interest" value="Not sure yet — send me the general information" /> <span><strong>Not sure yet</strong> — send me the general information</span></label>
+            </div>
+            <label class="fl" for="info-note">Anything we should know? <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional — a rough group size or dates for a private trip helps)</span></label>
+            <textarea id="info-note" name="note" rows="3"></textarea>
+            <button class="btn btn-solid" type="submit">Send my request</button>
+            <p class="fineprint">This opens your email app, addressed to jeff@argento.travel — nothing is sent until you press send there.</p>
+          </form>
+          <div class="sent" id="info-sent" role="status">
+            <b>Almost done — one tap left.</b>
+            Your email app should now open with your request addressed to us. Press send there, and we'll reply with the itinerary and dates — and you're on the list.
+            <span id="info-fallback"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="fbrand">Basta &amp; Argento</p>
+        <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;color:#fff;margin:11px 0 7px">Basta &amp; Argento inquiries</p>
+        <ul>
+          <li><a href="mailto:jeff@argento.travel">jeff@argento.travel</a></li>
+        </ul>
+        <p style="margin-top:11px;max-width:32em">Chef-Hosted Journeys Through Italy — by Saverio Posarelli (Basta &amp; Bastina) and Jeff Silver of Argento Travel Group LLC. Food · Wine · Hike · Cooking · Sightseeing.</p>
+        <a class="totop" href="#top">Back to the top ↑</a>
+      </div>
+      <div>
+        <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;color:#fff;margin-bottom:8px">Saverio Posarelli Restaurants</p>
+        <ul>
+          <li><a href="https://www.eatatbasta.com/" rel="noopener">Basta — the restaurant</a></li>
+          <li><a href="https://www.eatatbasta.com/shopatbastina/" rel="noopener">Bastina</a></li>
+          <li><a href="https://www.instagram.com/eatatbasta/" rel="noopener">Basta on Instagram — @eatatbasta</a></li>
+          <li><a href="https://www.instagram.com/saverioposarelli/" rel="noopener">Saverio on Instagram — @saverioposarelli</a></li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;color:#fff;margin-bottom:8px">Jeff Silver — Travel Advisor</p>
+        <ul>
+          <li>Argento Travel Group LLC</li>
+          <li><em>Thoughtfully designed global travel</em></li>
+          <li><a href="https://www.instagram.com/jeffsilver_travel/" rel="noopener">Instagram — @jeffsilver_travel</a></li>
+          <li><a href="https://www.linkedin.com/in/jeff-silver-656a144/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@ArgentoTravel" rel="noopener">Argento Travel on YouTube</a></li>
+          <li><a href="https://argento.travel" rel="noopener">argento.travel</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Journeys designed by Argento Travel Group LLC. 2027 details as shown here and in each itinerary.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.querySelectorAll(".film-frame video").forEach(function(v){
+    v.addEventListener("play", function(){
+      var frame = v.closest(".film-frame");
+      if(!frame) return;
+      var badge = frame.querySelector(".play-badge");
+      if(badge) badge.classList.add("is-hidden");
+    });
+  });
+
+  var DEST = "jeff@argento.travel";
+
+  function openMail(subject, body){
+    return "mailto:" + DEST + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  function wire(formId, sentId, fallbackId, build){
+    var form = document.getElementById(formId);
+    if(!form) return;
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var nameField = form.querySelector('[name="name"]');
+      var emailField = form.querySelector('[name="email"]');
+      var name = nameField.value.trim();
+      var email = emailField.value.trim();
+      var nameError = document.getElementById("info-name-error");
+      var emailError = document.getElementById("info-email-error");
+      var nameOk = !!name;
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if(nameError) nameError.hidden = nameOk;
+      if(emailError) emailError.hidden = emailOk;
+      nameField.setAttribute("aria-invalid", nameOk ? "false" : "true");
+      emailField.setAttribute("aria-invalid", emailOk ? "false" : "true");
+      if(!nameOk || !emailOk){
+        document.getElementById(sentId).classList.remove("show");
+        ( !nameOk ? nameField : emailField ).focus();
+        return;
+      }
+      var built = build(form, name, email);
+      var href = openMail(built.subject, built.body);
+      var sent = document.getElementById(sentId);
+      var fb = document.getElementById(fallbackId);
+      fb.innerHTML = ' If nothing opened, write to us at <a href="' + href + '">jeff@argento.travel</a> and we&rsquo;ll take it from there.';
+      sent.classList.add("show");
+      window.location.href = href;
+      sent.scrollIntoView({behavior:"smooth", block:"nearest"});
+    });
+  }
+
+  var infoForm = document.getElementById("info-form");
+  if(infoForm){
+    infoForm.addEventListener("input", function(e){
+      var errId = e.target.name === "name" ? "info-name-error" : (e.target.name === "email" ? "info-email-error" : null);
+      if(errId){
+        var err = document.getElementById(errId);
+        if(err) err.hidden = true;
+        e.target.removeAttribute("aria-invalid");
+      }
+    });
+  }
+
+  wire("info-form", "info-sent", "info-fallback", function(form, name, email){
+    var interest = form.querySelector('input[name="interest"]:checked').value;
+    var note = form.querySelector('[name="note"]').value.trim();
+    var body = "Hello,\n\nPlease send me information about Basta & Argento, and add me to the email list.\n\nName: " + name + "\nEmail: " + email + "\nI'm interested in: " + interest;
+    if(note) body += "\nNote: " + note;
+    body += "\n\nPlease send the itinerary and dates. Thank you.";
+    return { subject: "Basta & Argento — information request", body: body };
+  });
+})();
+</script>
+</body>
+</html>
