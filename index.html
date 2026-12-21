@@ -110,6 +110,11 @@
   .front-film{padding:16px 0 0}
   .front-film .film-frame{box-shadow:var(--shadow)}
   .front-film-caption{margin-top:8px;font-size:.9rem;color:var(--ink-soft);font-style:italic}
+  .saverio-lead{padding-top:22px}
+  .saverio-lead figure{margin:0}
+  .saverio-lead img{width:100%;height:auto;display:block;border-radius:var(--radius);box-shadow:var(--shadow)}
+  .saverio-lead .saverio-wide{margin-top:5px}
+  .saverio-pair{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding-top:5px}
   .hero h1{font-size:clamp(2.5rem,6.2vw,4.4rem);font-weight:500;max-width:15em;text-wrap:balance}
   .hero h1 em{font-style:italic}
   .hero .lede{margin-top:14px;font-size:clamp(1.02rem,2vw,1.22rem);max-width:36em;color:#f0e9d8}
@@ -456,6 +461,26 @@
     </div>
   </div>
 
+  <!-- ============ SAVERIO PHOTOS ============ -->
+  <div class="saverio-lead">
+    <div class="wrap">
+      <figure>
+        <img src="assets/saverio-schiacciata.jpg" alt="Saverio Posarelli at Basta, holding up a slice of schiacciata." width="1066" height="1600" />
+      </figure>
+      <figure class="saverio-wide">
+        <img src="assets/saverio-class-agoura.jpg" alt="Saverio Posarelli teaching a class at Basta, Agoura Hills." width="1206" height="679" loading="lazy" />
+      </figure>
+      <div class="saverio-pair">
+        <figure>
+          <img src="assets/saverio-patio-schiacciata.jpg" alt="Saverio Posarelli on the patio at Basta with a schiacciata." width="900" height="1351" loading="lazy" />
+        </figure>
+        <figure>
+          <img src="assets/saverio-tagliatelle.jpg" alt="Saverio Posarelli tasting the tagliatelle." width="1066" height="1599" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </div>
+
   <!-- ============ PHOTO STRIP ============ -->
   <div class="photo-strip" aria-label="Photographs from the journeys">
     <figure>
@@ -761,13 +786,13 @@
             <label class="fl" for="info-note">Anything we should know? <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional — a rough group size or dates for a private trip helps)</span></label>
             <textarea id="info-note" name="note" rows="3"></textarea>
             <button class="btn btn-solid" type="submit">Send my request</button>
-            <p class="fineprint">This opens your email app, addressed to jeff@argento.travel — nothing is sent until you press send there.</p>
+            <p class="fineprint">This sends your request directly to jeff@argento.travel.</p>
           </form>
           <div class="sent" id="info-sent" role="status">
-            <b>Almost done — one tap left.</b>
-            Your email app should now open with your request addressed to us. Press send there, and we'll reply with the itinerary and dates — and you're on the list.
-            <span id="info-fallback"></span>
+            <b>Thank you — your request is in.</b>
+            We've received it and will reply with the itinerary and dates — and you're on the list.
           </div>
+          <p class="field-error" id="info-send-error" role="alert" hidden>Something went wrong sending your request. Please write to us directly at jeff@argento.travel.</p>
         </div>
       </div>
     </div>
@@ -823,43 +848,8 @@
     });
   });
 
-  var DEST = "jeff@argento.travel";
-
-  function openMail(subject, body){
-    return "mailto:" + DEST + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-  }
-  function wire(formId, sentId, fallbackId, build){
-    var form = document.getElementById(formId);
-    if(!form) return;
-    form.addEventListener("submit", function(e){
-      e.preventDefault();
-      var nameField = form.querySelector('[name="name"]');
-      var emailField = form.querySelector('[name="email"]');
-      var name = nameField.value.trim();
-      var email = emailField.value.trim();
-      var nameError = document.getElementById("info-name-error");
-      var emailError = document.getElementById("info-email-error");
-      var nameOk = !!name;
-      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if(nameError) nameError.hidden = nameOk;
-      if(emailError) emailError.hidden = emailOk;
-      nameField.setAttribute("aria-invalid", nameOk ? "false" : "true");
-      emailField.setAttribute("aria-invalid", emailOk ? "false" : "true");
-      if(!nameOk || !emailOk){
-        document.getElementById(sentId).classList.remove("show");
-        ( !nameOk ? nameField : emailField ).focus();
-        return;
-      }
-      var built = build(form, name, email);
-      var href = openMail(built.subject, built.body);
-      var sent = document.getElementById(sentId);
-      var fb = document.getElementById(fallbackId);
-      fb.innerHTML = ' If nothing opened, write to us at <a href="' + href + '">jeff@argento.travel</a> and we&rsquo;ll take it from there.';
-      sent.classList.add("show");
-      window.location.href = href;
-      sent.scrollIntoView({behavior:"smooth", block:"nearest"});
-    });
-  }
+  var ENDPOINT = "https://api.web3forms.com/submit";
+  var WEB3FORMS_ACCESS_KEY = "d890d9d1-eca7-44fe-a175-946d2673b829";
 
   var infoForm = document.getElementById("info-form");
   if(infoForm){
@@ -871,16 +861,61 @@
         e.target.removeAttribute("aria-invalid");
       }
     });
-  }
 
-  wire("info-form", "info-sent", "info-fallback", function(form, name, email){
-    var interest = form.querySelector('input[name="interest"]:checked').value;
-    var note = form.querySelector('[name="note"]').value.trim();
-    var body = "Hello,\n\nPlease send me information about Basta & Argento, and add me to the email list.\n\nName: " + name + "\nEmail: " + email + "\nI'm interested in: " + interest;
-    if(note) body += "\nNote: " + note;
-    body += "\n\nPlease send the itinerary and dates. Thank you.";
-    return { subject: "Basta & Argento — information request", body: body };
-  });
+    infoForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var nameField = infoForm.querySelector('[name="name"]');
+      var emailField = infoForm.querySelector('[name="email"]');
+      var name = nameField.value.trim();
+      var email = emailField.value.trim();
+      var nameError = document.getElementById("info-name-error");
+      var emailError = document.getElementById("info-email-error");
+      var nameOk = !!name;
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if(nameError) nameError.hidden = nameOk;
+      if(emailError) emailError.hidden = emailOk;
+      nameField.setAttribute("aria-invalid", nameOk ? "false" : "true");
+      emailField.setAttribute("aria-invalid", emailOk ? "false" : "true");
+      var sent = document.getElementById("info-sent");
+      var sendError = document.getElementById("info-send-error");
+      if(!nameOk || !emailOk){
+        sent.classList.remove("show");
+        ( !nameOk ? nameField : emailField ).focus();
+        return;
+      }
+      sent.classList.remove("show");
+      if(sendError) sendError.hidden = true;
+      var interestField = infoForm.querySelector('input[name="interest"]:checked');
+      var payload = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        name: name,
+        email: email,
+        replyto: email,
+        interest: interestField ? interestField.value : "",
+        note: infoForm.querySelector('[name="note"]').value.trim(),
+        subject: "Website inquiry — bastaargento.travel",
+        botcheck: ""
+      };
+      var button = infoForm.querySelector('button[type="submit"]');
+      if(button) button.disabled = true;
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify(payload)
+      }).then(function(res){
+        if(!res.ok) throw new Error("send failed");
+        return res.json();
+      }).then(function(data){
+        if(!data || !data.success) throw new Error("send failed");
+        sent.classList.add("show");
+        sent.scrollIntoView({behavior:"smooth", block:"nearest"});
+      }).catch(function(){
+        if(sendError) sendError.hidden = false;
+      }).then(function(){
+        if(button) button.disabled = false;
+      });
+    });
+  }
 })();
 </script>
 </body>
